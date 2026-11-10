@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in | CFT portal (prototype)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/cft-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal">
+<div class="demo-bar">Prototype with sample data. Sign-in, payments and messages are not live yet.</div>
+<header class="p-head"><div class="p-inner">
+<a class="p-brand" href="index.html"><div class="brand-mark">CFT</div><span>Apartments &amp; Shops<small>Portal</small></span></a>
+<nav class="p-nav" aria-label="Portal"><a href="index.html">Sign out</a></nav>
+</div></header>
+<main class="p-wrap">
+<div>
+<h1>Sign in</h1>
+<p class="p-sub">One place for rent, contracts and repairs at CFT.</p>
+</div>
+<form class="p-card" action="tenant.html">
+<h2>Tenants</h2>
+<div class="p-field"><label for="t-phone">Phone number</label><input id="t-phone" type="tel" autocomplete="tel" placeholder="0788 123 456"></div>
+<p class="p-sub">In the live version we text you a one-time code, so there is no password to remember.</p>
+<button class="btn btn-gold block" type="submit">Continue as sample tenant</button>
+</form>
+<form class="p-card" action="admin.html">
+<h2>CFT team</h2>
+<div class="p-field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" placeholder="you@cftproperty.rw"></div>
+<button class="btn btn-ghost block" type="submit">Open the admin demo</button>
+</form>
+<p class="p-sub"><a class="link" href="../index.html">Back to the CFT website</a></p>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>

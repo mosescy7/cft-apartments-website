@@ -51,6 +51,13 @@ This overwrites all 10 HTML files from scratch. **Never edit the generated `.htm
 
 `.github/workflows/build.yml` runs `python build.py` automatically and commits the regenerated HTML whenever `build.py` is changed and pushed to `main` — including edits made directly in GitHub's web editor. You (or I) still need to run `python build.py` locally before pushing if you want to preview the result first, but it's no longer possible to push a `build.py` change without the site catching up.
 
+## Portal prototype
+
+`portal/` holds a front-end demo of the planned tenant and admin platform (rent, late fees,
+contracts, issue reporting, WhatsApp and MTN MoMo flows) with sample data only. It is generated
+by `build_portal.py`. See [`portal/README.md`](portal/README.md) for what works and what a live
+version needs.
+
 ## Deployment
 
 Hosted on GitHub Pages, serving from the `main` branch root, with a custom domain (`cftproperty.rw`) configured via the `CNAME` file and DNS managed through Cloudflare.

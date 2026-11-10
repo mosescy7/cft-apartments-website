@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report an issue | CFT portal (prototype)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/cft-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal">
+<div class="demo-bar">Prototype with sample data. Sign-in, payments and messages are not live yet.</div>
+<header class="p-head"><div class="p-inner">
+<a class="p-brand" href="index.html"><div class="brand-mark">CFT</div><span>Apartments &amp; Shops<small>Tenant portal</small></span></a>
+<nav class="p-nav" aria-label="Portal"><a href="tenant.html">Home</a><a href="pay.html">Payments</a><a href="contract.html">Contract</a><a href="issue.html" aria-current="page">Issues</a><a href="index.html">Sign out</a></nav>
+</div></header>
+<main class="p-wrap">
+<h1>Report an issue</h1>
+<form id="issue-form" class="p-card" novalidate>
+<div class="p-field"><label for="category">What is it about?</label>
+<select id="category"><option>Plumbing</option><option>Electricity</option><option>Internet</option><option>Security</option><option>Other</option></select></div>
+<div class="p-field"><label for="desc">Describe the problem</label><textarea id="desc" rows="3" placeholder="For example: the kitchen tap is leaking under the sink."></textarea></div>
+<div class="p-field"><span class="p-legend">Photos</span>
+<div id="photo-preview" class="photos">
+<label class="photo-add">Add photo<input id="photos" class="sr-only" type="file" accept="image/*" multiple></label>
+</div></div>
+<button class="btn btn-gold block" type="submit">Send to CFT</button>
+<a id="issue-wa" class="btn btn-ghost block" href="https://wa.me/250788750184" target="_blank" rel="noopener">Send on WhatsApp instead</a>
+<p class="p-sub">The WhatsApp button already works: it opens a chat with CFT with your description filled in. Attach the photos there.</p>
+</form>
+<h2>Your issues</h2>
+<div id="issue-list" style="display:flex;flex-direction:column;gap:12px">
+<div class="p-card">
+<div class="p-row"><strong>Electricity: bedroom light not working</strong><span class="chip">Assigned</span></div>
+<div class="track"><div class="on">Reported</div><div class="on">Assigned</div><div>Fixed</div></div>
+<div class="muted">Technician visit booked. Updates also arrive on WhatsApp.</div>
+</div>
+</div>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>

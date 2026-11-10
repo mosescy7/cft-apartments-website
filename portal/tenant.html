@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | CFT portal (prototype)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/cft-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal">
+<div class="demo-bar">Prototype with sample data. Sign-in, payments and messages are not live yet.</div>
+<header class="p-head"><div class="p-inner">
+<a class="p-brand" href="index.html"><div class="brand-mark">CFT</div><span>Apartments &amp; Shops<small>Tenant portal</small></span></a>
+<nav class="p-nav" aria-label="Portal"><a href="tenant.html" aria-current="page">Home</a><a href="pay.html">Payments</a><a href="contract.html">Contract</a><a href="issue.html">Issues</a><a href="index.html">Sign out</a></nav>
+</div></header>
+<main class="p-wrap">
+<div>
+<h1>Hello, <span data-bind="name">tenant</span></h1>
+<p class="p-sub"><span data-bind="unit"></span> · <span data-bind="estate"></span></p>
+</div>
+<section class="p-card" aria-label="Rent">
+<div class="p-row"><h2><span data-bind="month"></span> rent</h2><span class="chip" data-chip data-bind="status"></span></div>
+<div class="p-row"><span class="muted">Rent, due on the <span data-bind="dueDay"></span></span><span data-bind="rent"></span></div>
+<div class="p-row late" data-fee-row><span>Late fee (<span data-bind="feePct"></span>)</span><span data-bind="fee"></span></div>
+<div class="p-row" style="border-top:1px solid var(--sand-deep);padding-top:12px"><span class="muted">Balance</span><span class="p-total" data-bind="total"></span></div>
+<a class="btn btn-gold block" href="pay.html" data-unpaid>Pay now</a>
+<a class="btn btn-ghost block" href="pay.html" data-paid hidden>View receipt</a>
+</section>
+<section class="tiles" aria-label="Shortcuts">
+<a class="tile" href="contract.html"><strong>My contract</strong><small>Ends 31 Dec <span data-bind="year"></span></small></a>
+<a class="tile" href="issue.html"><strong>Report an issue</strong><small>Add photos</small></a>
+<a class="tile" href="pay.html"><strong>Receipts</strong><small>All past payments</small></a>
+<a class="tile" data-wa-chat href="https://wa.me/250788750184" target="_blank" rel="noopener"><strong>Chat on WhatsApp</strong><small>Talk to the manager</small></a>
+</section>
+<section class="p-card" aria-label="Recent activity">
+<div class="p-row line"><div><div>Last month's rent</div><small class="muted">Paid on the 3rd · MTN MoMo</small></div><span class="chip paid">Paid</span></div>
+<div class="p-row line"><div><div>Bedroom light</div><small class="muted">Technician visit booked</small></div><span class="chip">Assigned</span></div>
+</section>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>

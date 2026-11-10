@@ -1,0 +1,103 @@
+/* ============================================================
+   CFT portal prototype — tenant and admin screens.
+   Uses the website's design tokens from ../css/styles.css
+   (ivory, forest green, gold, sand, charcoal; Fraunces + Jost).
+   ============================================================ */
+body.portal{background:var(--ivory);font-size:1rem;line-height:1.5;min-height:100vh}
+.portal h1{font-size:1.9rem;font-weight:600}
+.portal h2{font-size:1.25rem;font-weight:600}
+.portal a.link{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.portal [hidden]{display:none!important}
+
+.demo-bar{background:var(--gold-soft);color:var(--green-deep);text-align:center;font-size:.85rem;font-weight:500;padding:.45rem 1rem}
+
+.p-head{background:var(--green-deep);color:var(--white)}
+.p-head .p-inner{max-width:1180px;margin:0 auto;padding:.7rem 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem}
+.p-brand{display:flex;align-items:center;gap:.7rem;color:var(--white)}
+.p-brand .brand-mark{width:40px;height:40px;font-size:.9rem}
+.p-brand span{font-family:var(--font-display);font-size:1.05rem;line-height:1.1}
+.p-brand small{display:block;font-family:var(--font-body);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-top:.15rem}
+.p-nav{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.p-nav a{color:rgba(255,255,255,.88);font-size:.92rem;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.p-nav a:hover,.p-nav a[aria-current="page"]{color:var(--gold-soft);border-color:var(--gold-soft)}
+
+.p-wrap{max-width:520px;margin:0 auto;padding:24px 20px 56px;display:flex;flex-direction:column;gap:18px}
+.p-wrap.wide{max-width:1180px}
+.p-sub{color:var(--ink-60);font-size:.95rem}
+
+.p-card{background:var(--white);border:1px solid var(--sand-deep);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-soft)}
+.p-card.sand{background:var(--sand);box-shadow:none}
+.p-card.warn{background:#FFEBD6;border-color:#F3CFA5;box-shadow:none;color:#4A2500}
+.p-card.warn strong{color:#8A3F00}
+.p-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.p-row .muted,.muted{color:var(--ink-60)}
+.p-row.line{padding:10px 0;border-bottom:1px solid var(--sand-deep)}
+.p-row.line:last-child{border-bottom:0}
+.p-total{font-family:var(--font-display);font-size:1.7rem;font-weight:600;color:var(--green)}
+.late{color:#8A3F00}
+
+.chip{display:inline-block;font-size:.78rem;font-weight:600;padding:.25rem .7rem;border-radius:999px;white-space:nowrap;background:var(--sand);color:var(--green)}
+.chip.late{background:#FFEBD6;color:#8A3F00}
+.chip.paid{background:#DFF3EE;color:#0B5F50}
+
+.portal .btn{justify-content:center;min-height:46px}
+.portal .btn.block{display:flex;width:100%}
+.portal .btn.small{padding:.5rem 1.1rem;min-height:44px;font-size:.9rem}
+.portal .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--white);border:1px solid var(--sand-deep);border-radius:var(--radius-sm);padding:14px;display:flex;flex-direction:column;gap:4px;color:var(--charcoal);min-height:44px}
+.tile:hover{border-color:var(--gold)}
+.tile strong{color:var(--green);font-weight:600}
+.tile small{color:var(--ink-60)}
+
+.p-field{display:flex;flex-direction:column;gap:6px}
+.p-field label,.p-legend{font-size:.85rem;font-weight:600;color:var(--green)}
+.p-field input,.p-field textarea,.p-field select{font:inherit;padding:.75rem .9rem;border:1px solid #B5A680;border-radius:var(--radius-sm);background:var(--white);color:var(--charcoal);min-height:46px}
+.p-field input:focus,.p-field textarea:focus,.p-field select:focus{outline:2px solid var(--gold);outline-offset:1px}
+fieldset.p-set{border:0;display:flex;flex-direction:column;gap:8px}
+.p-choice{display:flex;align-items:center;gap:.7rem;background:var(--white);border:1px solid var(--sand-deep);border-radius:var(--radius-sm);padding:.7rem .9rem;min-height:46px;cursor:pointer}
+.p-choice:has(input:checked){border:2px solid var(--green);font-weight:600}
+.p-choice input{width:18px;height:18px;accent-color:var(--green)}
+.p-error{color:#8A3F00;font-size:.88rem;font-weight:500}
+
+.steps{list-style:none;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:.7rem;align-items:flex-start;color:var(--ink-60)}
+.steps li::before{content:"";flex:none;width:14px;height:14px;margin-top:.3rem;border-radius:50%;border:2px solid var(--sand-deep);background:var(--white)}
+.steps li.done{color:var(--charcoal)}
+.steps li.done::before{background:var(--green);border-color:var(--green)}
+.steps li.active{color:var(--charcoal);font-weight:600}
+.steps li.active::before{border-color:var(--gold);background:var(--gold-soft)}
+
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:.8rem}
+.track div{display:flex;flex-direction:column;gap:6px;color:var(--ink-60)}
+.track div::before{content:"";height:6px;border-radius:3px;background:var(--sand-deep)}
+.track div.on{color:var(--green);font-weight:600}
+.track div.on::before{background:var(--green)}
+
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.photos img{width:100%;height:92px;object-fit:cover;border-radius:var(--radius-sm)}
+.photo-add{height:92px;border:2px dashed var(--green);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--green);font-weight:600;font-size:.88rem;cursor:pointer;background:var(--white)}
+.photo-add:focus-within{outline:2px solid var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.kpis{display:flex;flex-wrap:wrap;gap:16px}
+.kpi{flex:1 1 210px;background:var(--white);border:1px solid var(--sand-deep);border-radius:var(--radius-sm);padding:16px;display:flex;flex-direction:column;gap:4px}
+.kpi span{font-size:.85rem;color:var(--ink-60)}
+.kpi b{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--green)}
+.kpi.warn{background:#FFEBD6;border-color:#F3CFA5}
+.kpi.warn span,.kpi.warn b{color:#8A3F00}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cols>.main{flex:999 1 560px;min-width:0}
+.cols>.side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.scroll-x{overflow-x:auto}
+.p-table{width:100%;min-width:640px;border-collapse:collapse;font-size:.93rem;text-align:left}
+.p-table th{font-size:.78rem;font-weight:600;color:var(--ink-60);padding:8px;border-bottom:1px solid var(--sand-deep)}
+.p-table td{padding:11px 8px;border-bottom:1px solid var(--sand-deep)}
+.p-table tr:last-child td{border-bottom:0}
+.p-table .num{text-align:right}
+.rule{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.rule .p-field{flex:1 1 130px}
+
+/* The website gives every <section> large vertical padding; the portal's plain sections do not want it. */
+.portal main section:not(.p-card){padding:0}

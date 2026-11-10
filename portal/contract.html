@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My contract | CFT portal (prototype)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/cft-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal">
+<div class="demo-bar">Prototype with sample data. Sign-in, payments and messages are not live yet.</div>
+<header class="p-head"><div class="p-inner">
+<a class="p-brand" href="index.html"><div class="brand-mark">CFT</div><span>Apartments &amp; Shops<small>Tenant portal</small></span></a>
+<nav class="p-nav" aria-label="Portal"><a href="tenant.html">Home</a><a href="pay.html">Payments</a><a href="contract.html" aria-current="page">Contract</a><a href="issue.html">Issues</a><a href="index.html">Sign out</a></nav>
+</div></header>
+<main class="p-wrap">
+<div class="p-row"><h1>My contract</h1><span class="chip paid">Active · Signed</span></div>
+<section class="p-card" aria-label="Key terms" style="gap:0">
+<div class="p-row line"><span class="muted">Tenant</span><span data-bind="name"></span></div>
+<div class="p-row line"><span class="muted">Unit</span><span><span data-bind="unit"></span>, <span data-bind="estate"></span></span></div>
+<div class="p-row line"><span class="muted">Term</span><span>1 Jan – 31 Dec <span data-bind="year"></span></span></div>
+<div class="p-row line"><span class="muted">Monthly rent</span><span data-bind="rent"></span></div>
+<div class="p-row line"><span class="muted">Due date</span><span><span data-bind="dueDay"></span> of each month</span></div>
+<div class="p-row line"><span class="muted">Deposit held</span><span>[DEPOSIT] RWF</span></div>
+</section>
+<section class="p-card warn" aria-label="Late payment clause">
+<strong>Late payment clause</strong>
+<p>If rent is not received by the <span data-bind="dueDay"></span>, a fine of <span data-bind="feePct"></span> of the month's rent is added to the balance.</p>
+</section>
+<section class="p-card" aria-label="Signed document">
+<div><strong>Lease agreement (PDF)</strong><div class="muted">Signed by both parties. Stored privately, visible only to you and CFT.</div></div>
+<div class="tiles">
+<button class="btn btn-ghost small" type="button" disabled>View</button>
+<button class="btn btn-ghost small" type="button" disabled>Download</button>
+</div>
+<p class="p-sub">Disabled in the prototype: real contracts must never be stored in this public website folder.</p>
+</section>
+<section class="p-card" aria-label="Renewal">
+<p><strong>Ends in <span data-bind="daysLeft"></span> days.</strong> <span class="muted">Tell us early if you want to stay.</span></p>
+<a class="btn btn-gold block" data-wa-chat href="https://wa.me/250788750184" target="_blank" rel="noopener">Request renewal on WhatsApp</a>
+</section>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>
