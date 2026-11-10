@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | CFT portal (prototype)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/cft-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal">
+<div class="demo-bar">Prototype with sample data. Sign-in, payments and messages are not live yet.</div>
+<header class="p-head"><div class="p-inner">
+<a class="p-brand" href="index.html"><div class="brand-mark">CFT</div><span>Apartments &amp; Shops<small>Admin</small></span></a>
+<nav class="p-nav" aria-label="Portal"><a href="admin.html#rent">Payments</a><a href="admin.html#contracts">Contracts</a><a href="admin.html#issues">Issues</a><a href="admin.html#rule">Late fee rule</a><a href="index.html">Sign out</a></nav>
+</div></header>
+<main class="p-wrap wide">
+<div>
+<h1><span data-bind="month"></span> <span data-bind="year"></span></h1>
+<p class="p-sub">Rent, contracts and repairs across apartments and shops.</p>
+</div>
+<section class="kpis" aria-label="This month">
+<div class="kpi"><span>Units occupied</span><b>6 of 7</b><span>Apartments and shops</span></div>
+<div class="kpi"><span>Rent collected</span><b data-bind="kCollected"></b><span data-bind="kExpected"></span></div>
+<div class="kpi warn"><span>Overdue</span><b data-bind="kOverdue"></b><span data-bind="kFees"></span></div>
+<div class="kpi"><span>Open issues</span><b>2</b><span>1 waiting for a technician</span></div>
+</section>
+<div class="cols">
+<section id="rent" class="p-card main" aria-label="Rent this month">
+<h2>Rent this month</h2>
+<div class="scroll-x">
+<table class="p-table">
+<thead><tr><th>Unit</th><th>Tenant</th><th class="num">Rent</th><th class="num">Late fee</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="rent-roll"></tbody>
+</table>
+</div>
+<div id="rule" class="p-card sand">
+<div><strong>Late fee rule</strong><div class="muted" data-bind="ruleText"></div></div>
+<div class="rule">
+<div class="p-field"><label for="fee-pct">Fine (% of rent)</label><input id="fee-pct" type="number" min="0" max="100" step="0.5" value="5"></div>
+<div class="p-field"><label for="due-day">Rent due on day</label><input id="due-day" type="number" min="1" max="28" value="5"></div>
+</div>
+<p class="p-sub">Change either number and the table recalculates every fine.</p>
+</div>
+</section>
+<aside class="side">
+<section id="issues" class="p-card" aria-label="Issues">
+<h2>Issues</h2>
+<div class="p-row"><div><div>Apartment 16 · Kitchen tap leak</div><small class="muted">2 photos · reported today</small></div><span class="chip late">New</span></div>
+<div class="p-row"><div><div>Apartment 16 · Bedroom light</div><small class="muted">Technician booked</small></div><span class="chip">Assigned</span></div>
+</section>
+<section id="contracts" class="p-card" aria-label="Contracts">
+<h2>Contracts</h2>
+<div class="p-row"><div><div>Apartment 16 · Aline U.</div><small class="muted">Ends 31 Dec · renewal not requested</small></div><span class="chip late">Ending</span></div>
+<div class="p-row"><div><div>Shop 9 · Jean K.</div><small class="muted">Sent for signature · waiting</small></div><span class="chip">Pending</span></div>
+</section>
+<section class="p-card" aria-label="Latest MoMo payments">
+<h2>Latest MoMo payments</h2>
+<div class="p-row"><span>Apartment 19 · Patrick H.</span><strong>400,000</strong></div>
+<div class="p-row"><span>Apartment 13 · Eric N.</span><strong>300,000</strong></div>
+<p class="p-sub">Live version: matched to tenants automatically by MTN transaction ID.</p>
+</section>
+</aside>
+</div>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>

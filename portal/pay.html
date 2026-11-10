@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay rent | CFT portal (prototype)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../images/cft-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal">
+<div class="demo-bar">Prototype with sample data. Sign-in, payments and messages are not live yet.</div>
+<header class="p-head"><div class="p-inner">
+<a class="p-brand" href="index.html"><div class="brand-mark">CFT</div><span>Apartments &amp; Shops<small>Tenant portal</small></span></a>
+<nav class="p-nav" aria-label="Portal"><a href="tenant.html">Home</a><a href="pay.html" aria-current="page">Payments</a><a href="contract.html">Contract</a><a href="issue.html">Issues</a><a href="index.html">Sign out</a></nav>
+</div></header>
+<main class="p-wrap">
+<h1>Pay rent</h1>
+<section class="p-card" aria-label="Amount">
+<div class="p-row"><span class="muted"><span data-bind="month"></span> rent · <span data-bind="unit"></span></span><span data-bind="rent"></span></div>
+<div class="p-row late" data-fee-row><span>Late fee, <span data-bind="feePct"></span> after the <span data-bind="dueDay"></span></span><span data-bind="fee"></span></div>
+<div class="p-row" style="border-top:1px solid var(--sand-deep);padding-top:12px"><strong>Total</strong><span class="p-total" data-bind="payTotal"></span></div>
+</section>
+<form id="pay-form" class="p-card" novalidate>
+<fieldset class="p-set"><legend class="p-legend" style="padding-bottom:8px">Pay with</legend>
+<label class="p-choice"><input type="radio" name="method" value="momo" checked>MTN Mobile Money</label>
+<label class="p-choice"><input type="radio" name="method" value="bank">Bank transfer</label>
+</fieldset>
+<div class="p-field"><label for="momo">MoMo number</label><input id="momo" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0788 123 456" aria-describedby="pay-error"></div>
+<p id="pay-error" class="p-error" role="alert" hidden></p>
+<button id="pay-btn" class="btn btn-gold block" type="submit">Pay <span data-bind="payTotal"></span></button>
+</form>
+<section class="p-card sand" aria-label="What happens next">
+<h2>What happens next</h2>
+<ol id="pay-steps" class="steps">
+<li>CFT asks MTN to collect the payment.</li>
+<li>MTN sends a prompt to your phone and you approve it with your MoMo PIN.</li>
+<li>MTN confirms to CFT and your balance updates.</li>
+<li>Your receipt appears here and on WhatsApp.</li>
+</ol>
+</section>
+<section id="receipt" class="p-card" aria-label="Receipt" hidden>
+<div class="p-row"><h2>Payment received</h2><span class="chip paid">Paid</span></div>
+<div class="p-row line"><span class="muted">Amount</span><span data-bind="payTotal"></span></div>
+<div class="p-row line"><span class="muted">From</span><span data-bind="paidTo"></span></div>
+<div class="p-row line"><span class="muted">Receipt no.</span><span data-bind="ref"></span></div>
+<p class="p-sub">Demo only: no money moved. In the live version this receipt comes from MTN's confirmation.</p>
+<a class="btn btn-ghost block" href="tenant.html">Back to home</a>
+</section>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>
